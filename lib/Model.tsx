@@ -1,8 +1,8 @@
 /* eslint-disable indent */
 import React from 'react'
-import { toArray } from './Utils'
+import { toArray } from './Utils.js'
 import { isFunction } from '@abw/badger-utils'
-import { RenderChild, RenderChildren } from './types'
+import { RenderChild, RenderChildren } from './types.js'
 
 export type ModelOptions = {
   name?: string

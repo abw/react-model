@@ -1,5 +1,5 @@
 import { isArray, maybeFunction } from '@abw/badger-utils'
-import { DebugOptions } from './types'
+import { DebugOptions } from './types.js'
 
 /**
  * Coerces a non-array value into a single element array.
