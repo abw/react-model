@@ -1,7 +1,6 @@
 import define           from  './vite.defs.js'
 import react            from '@vitejs/plugin-react'
 import svgr             from 'vite-plugin-svgr'
-import tsconfigPaths    from 'vite-tsconfig-paths'
 import dts              from 'vite-plugin-dts'
 import { defineConfig } from 'vite'
 
@@ -10,7 +9,6 @@ export default defineConfig(
     plugins: [
       react(),
       svgr(),
-      tsconfigPaths(),
       dts({
         exclude: [
           'test',
@@ -18,6 +16,7 @@ export default defineConfig(
         ],
       })
     ],
+    resolve: { tsconfigPaths: true },
     publicDir: command === 'build' ? false : true,
     define,
     test: {
@@ -35,17 +34,15 @@ export default defineConfig(
         name: '@abw/react-model',
         fileName: 'react-model',
       },
-      rollupOptions: {
+      rolldownOptions: {
         external: [
           'react',
-          'react-dom',
           'react/jsx-runtime'
         ],
         output: {
           globals: {
-            'react': 'react',
-            'react-dom': 'ReactDOM',
-            'react/jsx-runtime': 'react/jsx-runtime'
+            'react': 'React',
+            'react/jsx-runtime': 'ReactJSXRuntime'
           },
         },
       },
